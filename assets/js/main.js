@@ -307,39 +307,12 @@ document.querySelectorAll('.desktop-icon').forEach((icon) => {
   let isScrolling = false;
   let scrollCooldownTimer = null;
 
-  // Cached positions to prevent layout thrashing during fast hover
-  let cardMetrics = [];
-
-  function measureCards() {
-    cardMetrics = towerCards.map((card) => ({
-      top: card.offsetTop,
-      height: card.offsetHeight
-    }));
-  }
-
   function updateDisplay(targetIdx) {
     if (targetIdx < 0 || targetIdx >= towerCards.length) return;
 
-    if (!cardMetrics.length || cardMetrics[0].height === 0) {
-      measureCards();
-    }
-
-    const viewportHeight = towerCardViewport.clientHeight || 520;
-    const metric = cardMetrics[targetIdx] || {
-      top: towerCards[targetIdx].offsetTop,
-      height: towerCards[targetIdx].offsetHeight
-    };
-
-    // Calculate center offset
-    const cardCenter = metric.top + metric.height / 2;
-    const viewportCenter = viewportHeight / 2;
-    const translateY = Math.round(viewportCenter - cardCenter);
-
-    towerCardsList.style.transform = `translateY(${translateY}px)`;
-
-    // Update classes on cards
+    // Update classes on cards along semicircle cartwheel arc
     towerCards.forEach((card, i) => {
-      card.classList.remove('is-active', 'is-prev', 'is-next');
+      card.classList.remove('is-active', 'is-prev', 'is-next', 'is-above', 'is-below');
       if (i === targetIdx) {
         card.classList.add('is-active');
         card.setAttribute('aria-hidden', 'false');
@@ -349,7 +322,11 @@ document.querySelectorAll('.desktop-icon').forEach((icon) => {
       } else if (i === targetIdx + 1) {
         card.classList.add('is-next');
         card.setAttribute('aria-hidden', 'true');
+      } else if (i < targetIdx - 1) {
+        card.classList.add('is-above');
+        card.setAttribute('aria-hidden', 'true');
       } else {
+        card.classList.add('is-below');
         card.setAttribute('aria-hidden', 'true');
       }
     });
@@ -531,22 +508,20 @@ document.querySelectorAll('.desktop-icon').forEach((icon) => {
     });
   }
 
-  // 6. Initialize measurements and layout
-  function initMetricsAndDisplay() {
-    measureCards();
+  // 6. Initialize semicircle cartwheel display
+  function initTowerDisplay() {
     updateDisplay(selectedIndex);
   }
 
   window.addEventListener('resize', () => {
-    measureCards();
     updateDisplay(previewIndex !== null ? previewIndex : selectedIndex);
   });
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initMetricsAndDisplay);
+    document.addEventListener('DOMContentLoaded', initTowerDisplay);
   } else {
-    initMetricsAndDisplay();
+    initTowerDisplay();
   }
-  window.addEventListener('load', initMetricsAndDisplay);
+  window.addEventListener('load', initTowerDisplay);
 })();
 
