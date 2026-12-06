@@ -1412,7 +1412,8 @@ section { padding: 80px 0; }
 
 /* Lift floors apart on hover */
 .scd-tower:hover .scd-floor,
-.scd-tower:focus-visible .scd-floor {
+.scd-tower:focus-visible .scd-floor,
+.scd-tower:has(.scd-floor:focus-visible) .scd-floor {
     transform: translateZ(calc(var(--i) * 50px + 6px));
 }
 
@@ -1561,6 +1562,19 @@ section { padding: 80px 0; }
     z-index: 200;
     cursor: default;
     user-select: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0.28s ease;
+}
+
+/* In collapsed state only show the selected isometric card's label; reveal all when expanded */
+.scd-floor.is-selected .floor-callout,
+.scd-tower:hover .scd-floor .floor-callout,
+.scd-tower:focus-visible .scd-floor .floor-callout,
+.scd-tower:has(.scd-floor:focus-visible) .scd-floor .floor-callout {
+    opacity: 1;
+    visibility: visible;
 }
 
 .callout-line {
