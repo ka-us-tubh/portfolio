@@ -698,28 +698,37 @@ section { padding: 80px 0; }
     overflow: hidden;
     z-index: 2;
     transform: rotate(-1deg);
-    background:
-        linear-gradient(
-            180deg,
-            rgba(0, 0, 0, 0.03) 0%,
-            rgba(255, 255, 255, 0.14) 22%,
-            rgba(255, 255, 255, 0.22) 42%,
-            rgba(255, 255, 255, 0.04) 62%,
-            rgba(0, 0, 0, 0.04) 100%
-        ),
-        linear-gradient(
-            108deg,
-            transparent 24%,
-            rgba(255, 255, 255, 0.08) 38%,
-            rgba(255, 255, 255, 0.12) 42%,
-            transparent 54%
-        ),
-        #ffe14d;
+    background: #ffe14d;
     box-shadow:
         0 10px 24px rgba(0, 0, 0, 0.42),
         0 3px 8px rgba(0, 0, 0, 0.24),
         inset 0 1px 0 rgba(255, 255, 255, 0.22),
         inset 0 -1px 0 rgba(0, 0, 0, 0.14);
+}
+
+/* Synchronized surface glare across both the yellow tape and black printed text/chevrons */
+.home-ticker::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.03) 0%,
+            rgba(255, 255, 255, 0.14) 20%,
+            rgba(255, 255, 255, 0.22) 44%,
+            rgba(255, 255, 255, 0.09) 64%,
+            rgba(0, 0, 0, 0.05) 100%
+        ),
+        linear-gradient(
+            108deg,
+            transparent 24%,
+            rgba(255, 255, 255, 0.09) 38%,
+            rgba(255, 255, 255, 0.15) 42%,
+            transparent 54%
+        );
 }
 
 [data-theme="light"] .home-ticker {
