@@ -428,6 +428,11 @@ section { padding: 80px 0; }
     border-color: transparent;
 }
 
+.bento-card.blue {
+    background: #2563eb;
+    border-color: transparent;
+}
+
 /* =============================================
    HOME — BENTO GRID
    ============================================= */
@@ -2239,7 +2244,7 @@ section { padding: 80px 0; }
 
 /* ── light (white) about-card: subtle dark dot grid ── */
 /* ── light about-card: dot grid right half + faint ring ── */
-.about-card:not(.dark):not(.brand):not(.green)::before {
+.about-card:not(.dark):not(.brand):not(.green):not(.blue):not(.yellow)::before {
     content: '';
     position: absolute;
     top: 0; right: 0;
@@ -2249,7 +2254,7 @@ section { padding: 80px 0; }
     pointer-events: none; z-index: 0;
 }
 
-.about-card:not(.dark):not(.brand):not(.green)::after {
+.about-card:not(.dark):not(.brand):not(.green):not(.blue):not(.yellow)::after {
     content: '';
     position: absolute;
     bottom: -50px; right: -50px;
@@ -2320,6 +2325,46 @@ section { padding: 80px 0; }
     width: 200px; height: 200px;
     border-radius: 50%;
     border: 32px solid rgba(255,255,255,0.08);
+    pointer-events: none; z-index: 0;
+}
+
+/* ── blue about-card: dot grid + ring ── */
+.about-card.blue::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.14) 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+    pointer-events: none; z-index: 0;
+}
+
+.about-card.blue::after {
+    content: '';
+    position: absolute;
+    bottom: -48px; right: -48px;
+    width: 170px; height: 170px;
+    border-radius: 50%;
+    border: 26px solid rgba(255,255,255,0.09);
+    pointer-events: none; z-index: 0;
+}
+
+/* ── yellow about-card: dark dot grid + ring ── */
+.about-card.yellow::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(0,0,0,0.08) 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+    pointer-events: none; z-index: 0;
+}
+
+.about-card.yellow::after {
+    content: '';
+    position: absolute;
+    bottom: -50px; right: -50px;
+    width: 170px; height: 170px;
+    border-radius: 50%;
+    border: 24px solid rgba(0,0,0,0.07);
     pointer-events: none; z-index: 0;
 }
 
@@ -2516,8 +2561,16 @@ section { padding: 80px 0; }
     flex-shrink: 0;
 }
 
-.about-card.brand .about-card-icon { background: rgba(255,255,255,0.2); }
-.about-card:not(.dark):not(.brand):not(.green) .about-card-icon {
+.about-card.brand .about-card-icon,
+.about-card.blue .about-card-icon {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.22);
+}
+.about-card.yellow .about-card-icon {
+    background: rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.12);
+}
+.about-card:not(.dark):not(.brand):not(.green):not(.blue):not(.yellow) .about-card-icon {
     background: var(--bg-card-alt);
     border: 1px solid var(--border);
 }
@@ -2533,9 +2586,11 @@ section { padding: 80px 0; }
     margin-bottom: 2px;
 }
 
-.about-card.dark  .about-card-label { color: rgba(255,255,255,0.4); }
-.about-card.brand .about-card-label { color: rgba(255,255,255,0.6); }
-.about-card.green .about-card-label { color: rgba(255,255,255,0.6); }
+.about-card.dark   .about-card-label { color: rgba(255,255,255,0.4); }
+.about-card.brand  .about-card-label { color: rgba(255,255,255,0.6); }
+.about-card.green  .about-card-label { color: rgba(255,255,255,0.6); }
+.about-card.blue   .about-card-label { color: rgba(255,255,255,0.72); }
+.about-card.yellow .about-card-label { color: rgba(17,17,17,0.68); }
 
 .about-card-title {
     font-size: 1.15rem;
@@ -2544,9 +2599,11 @@ section { padding: 80px 0; }
     line-height: 1.2;
 }
 
-.about-card.dark  .about-card-title { color: #fff; }
-.about-card.brand .about-card-title { color: #fff; }
-.about-card.green .about-card-title { color: #fff; }
+.about-card.dark   .about-card-title { color: #fff; }
+.about-card.brand  .about-card-title { color: #fff; }
+.about-card.green  .about-card-title { color: #fff; }
+.about-card.blue   .about-card-title { color: #fff; }
+.about-card.yellow .about-card-title { color: #111; }
 
 .about-card-sub {
     font-size: 0.85rem;
@@ -2554,9 +2611,11 @@ section { padding: 80px 0; }
     color: var(--brand);
 }
 
-.about-card.dark  .about-card-sub { color: rgba(255,59,10,0.9); }
-.about-card.brand .about-card-sub { color: rgba(255,255,255,0.8); }
-.about-card.green .about-card-sub { color: rgba(255,255,255,0.8); }
+.about-card.dark   .about-card-sub { color: rgba(255,59,10,0.9); }
+.about-card.brand  .about-card-sub { color: rgba(255,255,255,0.8); }
+.about-card.green  .about-card-sub { color: rgba(255,255,255,0.8); }
+.about-card.blue   .about-card-sub { color: rgba(255,255,255,0.88); }
+.about-card.yellow .about-card-sub { color: rgba(17,17,17,0.82); }
 
 .about-card-desc {
     font-size: 0.87rem;
@@ -2564,9 +2623,11 @@ section { padding: 80px 0; }
     line-height: 1.65;
 }
 
-.about-card.dark  .about-card-desc { color: rgba(255,255,255,0.55); }
-.about-card.brand .about-card-desc { color: rgba(255,255,255,0.75); }
-.about-card.green .about-card-desc { color: rgba(255,255,255,0.75); }
+.about-card.dark   .about-card-desc { color: rgba(255,255,255,0.55); }
+.about-card.brand  .about-card-desc { color: rgba(255,255,255,0.75); }
+.about-card.green  .about-card-desc { color: rgba(255,255,255,0.75); }
+.about-card.blue   .about-card-desc { color: rgba(255,255,255,0.82); }
+.about-card.yellow .about-card-desc { color: rgba(17,17,17,0.8); }
 
 .about-stat {
     font-size: 6.8rem;
@@ -2576,17 +2637,21 @@ section { padding: 80px 0; }
     color: var(--text-primary);
 }
 
-.about-card.brand .about-stat { color: #fff; }
-.about-card.green .about-stat { color: #fff; }
-.about-card.dark  .about-stat  { color: #fff; }
+.about-card.brand  .about-stat { color: #fff; }
+.about-card.green  .about-stat { color: #fff; }
+.about-card.dark   .about-stat { color: #fff; }
+.about-card.blue   .about-stat { color: #fff; }
+.about-card.yellow .about-stat { color: #111; }
 .about-stat-label {
     font-size: 1.5rem;
     font-weight: 400;
     color: var(--text-secondary);
 }
-.about-card.brand .about-stat-label { color: rgba(255,255,255,0.7); }
-.about-card.green .about-stat-label { color: rgba(255,255,255,0.7); }
-.about-card.dark  .about-stat-label { color: rgba(255,255,255,0.5); }
+.about-card.brand  .about-stat-label { color: rgba(255,255,255,0.7); }
+.about-card.green  .about-stat-label { color: rgba(255,255,255,0.7); }
+.about-card.dark   .about-stat-label { color: rgba(255,255,255,0.5); }
+.about-card.blue   .about-stat-label { color: rgba(255,255,255,0.75); }
+.about-card.yellow .about-stat-label { color: rgba(17,17,17,0.75); }
 
 [data-theme="light"] .about-card.dark.experience-card .about-card-icon {
     background: var(--bg-card-alt);
@@ -2781,9 +2846,11 @@ section { padding: 80px 0; }
     line-height: 1;
 }
 
-.bento-card.dark  .about-card-icon i { color: rgba(255,255,255,0.6); }
-.bento-card.brand .about-card-icon i { color: rgba(255,255,255,0.85); }
-.bento-card.green .about-card-icon i { color: rgba(255,255,255,0.85); }
+.bento-card.dark   .about-card-icon i { color: rgba(255,255,255,0.6); }
+.bento-card.brand  .about-card-icon i { color: rgba(255,255,255,0.85); }
+.bento-card.green  .about-card-icon i { color: rgba(255,255,255,0.85); }
+.bento-card.blue   .about-card-icon i { color: rgba(255,255,255,0.9); }
+.bento-card.yellow .about-card-icon i { color: #111; }
 
 [data-theme="light"] .about-card.dark.experience-card .about-card-icon i {
     color: #000;
