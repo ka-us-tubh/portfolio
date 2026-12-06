@@ -150,7 +150,7 @@ const devInfo = {
 
 const commands = {
   help: () =>
-    'Commands: <span style="color:#ffd23f">help · info · skill · experience · project · ls · date · clear · echo &lt;msg&gt;</span>',
+    'Commands: <span style="color:#b58900">help · info · skill · experience · project · ls · date · clear · exit · echo &lt;msg&gt;</span>',
   info: () =>
     `Name: ${devInfo.name}<br>Role: ${devInfo.role}<br>Email: ${devInfo.email}`,
   skill: () =>
@@ -175,6 +175,10 @@ function printLine(html, isCommand = false) {
 }
 
 terminalCommand?.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeTerminal();
+    return;
+  }
   if (e.key !== 'Enter') return;
 
   const raw = terminalCommand.value.trim();
@@ -183,10 +187,15 @@ terminalCommand?.addEventListener('keydown', (e) => {
 
   if (!raw) return;
 
-  printLine(`<span style="color:rgba(255,255,255,0.4)">$</span> ${raw}`, true);
+  printLine(`<span style="color:#2aa198">$</span> ${raw}`, true);
 
   if (cmd === 'clear') {
     terminalOutput.innerHTML = '';
+    return;
+  }
+
+  if (cmd === 'exit') {
+    closeTerminal();
     return;
   }
 
@@ -200,7 +209,7 @@ terminalCommand?.addEventListener('keydown', (e) => {
     return;
   }
 
-  printLine(`<span style="color:#ff6b6b">command not found: ${raw}</span>`);
+  printLine(`<span style="color:#dc322f">command not found: ${raw}</span>`);
 });
 
 // ── CRT — window management ───────────────────
@@ -210,6 +219,17 @@ function toggleTerminal() {
   terminalWindow.style.display = visible ? 'none' : 'block';
   if (!visible) terminalCommand?.focus();
 }
+
+function closeTerminal() {
+  if (!terminalWindow) return;
+  terminalWindow.style.display = 'none';
+}
+
+terminalWindow?.addEventListener('click', (e) => {
+  if (!e.target.closest('.terminal-close')) {
+    terminalCommand?.focus();
+  }
+});
 
 function toggleWindow(id) {
   const win = document.getElementById(`${id}-window`);
@@ -245,6 +265,7 @@ function maximizeWindow(id) {
 
 // Expose CRT helpers to inline onclick handlers
 window.toggleTerminal = toggleTerminal;
+window.closeTerminal  = closeTerminal;
 window.toggleWindow   = toggleWindow;
 window.closeWindow    = closeWindow;
 window.maximizeWindow = maximizeWindow;

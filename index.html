@@ -30,7 +30,7 @@
   <link rel="icon" href="./assets/images/kg-logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="./assets/css/aos.css" />
   <link rel="stylesheet" href="./assets/css/line-awesome.min.css" />
-  <link rel="stylesheet" href="./assets/css/style.css?v=38" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=45" />
 </head>
 
 <body>
@@ -156,34 +156,112 @@
                 <div class="crt-screen">
                   <div class="desktop">
                     <div class="desktop-icon" onclick="toggleTerminal()" tabindex="0" role="button" aria-label="Open Terminal">
-                      <img class="icon-image" src="terminal.png" alt="" /><span>Terminal</span>
+                      <span class="icon-tile icon-terminal" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                          <polyline points="5 8 10 12 5 16" />
+                          <line x1="12" y1="16" x2="19" y2="16" />
+                        </svg>
+                      </span>
+                      <span>Terminal</span>
                     </div>
                     <div class="desktop-icon" onclick="toggleWindow('myComputer')" tabindex="0" role="button" aria-label="My Computer">
-                      <img class="icon-image" src="comp.png" alt="" /><span>My Computer</span>
+                      <span class="icon-tile icon-computer" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                          <rect x="3" y="4" width="18" height="12" rx="2" />
+                          <line x1="8" y1="20" x2="16" y2="20" />
+                          <line x1="12" y1="16" x2="12" y2="20" />
+                        </svg>
+                      </span>
+                      <span>My Computer</span>
                     </div>
                     <div class="desktop-icon" onclick="toggleWindow('recycleBin')" tabindex="0" role="button" aria-label="Recycle Bin">
-                      <img class="icon-image" src="trash.png" alt="" /><span>Recycle Bin</span>
-                    </div>
-                    <div class="desktop-icon" onclick="window.open('https://github.com/ka-us-tubh','_blank')" tabindex="0" role="button" aria-label="GitHub">
-                      <img class="icon-image" src="github.png" alt="" /><span>Github</span>
-                    </div>
-                    <div class="desktop-icon" onclick="window.open('https://linkedin.com/in/kaustubh-gupta-79a65b21b','_blank')" tabindex="0" role="button" aria-label="LinkedIn">
-                      <img class="icon-image" src="linkedin.png" alt="" /><span>LinkedIn</span>
-                    </div>
-                    <div class="desktop-icon" onclick="window.open('https://ka-us-tubh.github.io/game3/','_blank')" tabindex="0" role="button" aria-label="RetroGame">
-                      <img class="icon-image" src="game.png" alt="" /><span>RetroGame</span>
+                      <span class="icon-tile icon-trash" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                          <polyline points="4 7 20 7" />
+                          <path d="M9 7V4h6v3" />
+                          <path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12" />
+                          <line x1="10" y1="11" x2="10" y2="17" />
+                          <line x1="14" y1="11" x2="14" y2="17" />
+                        </svg>
+                      </span>
+                      <span>Recycle Bin</span>
                     </div>
                     <div class="desktop-icon" onclick="window.open('mailto:kaustubhg10@gmail.com','_blank')" tabindex="0" role="button" aria-label="Mail">
-                      <img class="icon-image" src="mail.png" alt="" /><span>Mail</span>
+                      <span class="icon-tile icon-mail" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                          <rect x="3" y="5" width="18" height="14" rx="2" />
+                          <polyline points="3 7 12 13 21 7" />
+                        </svg>
+                      </span>
+                      <span>Mail</span>
                     </div>
+                    <div class="desktop-icon" onclick="window.open('https://github.com/ka-us-tubh','_blank')" tabindex="0" role="button" aria-label="GitHub">
+                      <span class="icon-tile icon-github" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+                          <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.89-.01-1.74-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.86.09-.66.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2z" />
+                        </svg>
+                      </span>
+                      <span>GitHub</span>
+                    </div>
+                    <div class="desktop-icon" onclick="window.open('https://linkedin.com/in/kaustubh-gupta-79a65b21b','_blank')" tabindex="0" role="button" aria-label="LinkedIn">
+                      <span class="icon-tile icon-linkedin" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+                          <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.21 13.02 9.94V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+                        </svg>
+                      </span>
+                      <span>LinkedIn</span>
+                    </div>
+                    <div class="desktop-icon" onclick="window.open('https://ka-us-tubh.github.io/game3/','_blank')" tabindex="0" role="button" aria-label="RetroGame">
+                      <span class="icon-tile icon-game" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                          <rect x="2" y="7" width="20" height="11" rx="5" />
+                          <line x1="6" y1="12.5" x2="10" y2="12.5" />
+                          <line x1="8" y1="10.5" x2="8" y2="14.5" />
+                          <circle cx="15.5" cy="11.5" r="1" fill="currentColor" stroke="none" />
+                          <circle cx="17.8" cy="13.5" r="1" fill="currentColor" stroke="none" />
+                        </svg>
+                      </span>
+                      <span>RetroGame</span>
+                    </div>
+                  </div>
+                  <div class="desktop-widgets" aria-label="Desktop widgets">
+                    <div class="os-widget os-widget-sys">
+                      <div class="os-widget-head">
+                        <span>SYS.MON</span>
+                        <span class="os-widget-live"><i aria-hidden="true"></i>ONLINE</span>
+                      </div>
+                      <div class="os-widget-body">
+                        <div class="os-stat-row">
+                          <span>ROLE</span>
+                          <strong>AI ENGINEER</strong>
+                        </div>
+                        <div class="os-stat-row">
+                          <span>CORE</span>
+                          <strong>LLM · RAG</strong>
+                        </div>
+                        <div class="os-meter-row">
+                          <span>GPU</span>
+                          <div class="os-meter-track"><div class="os-meter-fill"></div></div>
+                        </div>
+                      </div>
+                    </div>
+                    <button class="os-widget os-widget-note" type="button" onclick="toggleTerminal()" aria-label="Open Terminal from sticky note">
+                      <div class="os-note-head">NOTE.TXT</div>
+                      <p class="os-note-body">Type <strong>help</strong> in Terminal to inspect stack &amp; work.</p>
+                      <span class="os-note-cta">&gt;_ open terminal</span>
+                    </button>
                   </div>
                   <div class="taskbar">
                     <div class="start-button">Start</div>
                     <div class="taskbar-clock" id="taskbar-clock"></div>
                   </div>
                   <div class="terminal-window" role="dialog" aria-label="Terminal">
+                    <div class="terminal-header">
+                      <span class="terminal-title">&gt;_ Terminal</span>
+                      <button class="terminal-close" type="button" onclick="closeTerminal()" aria-label="Close terminal" title="Close">&times;</button>
+                    </div>
                     <div class="terminal">
-                      <div class="terminal-content" id="terminal-output">Welcome to KaustubhOS v1.0...<br>Type <span style="color:#ffd23f">help</span> to get started.</div>
+                      <div class="terminal-content" id="terminal-output">Welcome to KaustubhOS v1.0...<br>Type <span style="color:#b58900">help</span> to get started.</div>
                       <div class="terminal-input">
                         <span>$</span>
                         <input type="text" id="terminal-command" aria-label="Terminal input" autocomplete="off" spellcheck="false" />
