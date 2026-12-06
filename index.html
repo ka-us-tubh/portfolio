@@ -30,7 +30,7 @@
   <link rel="icon" href="./assets/images/kg-logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="./assets/css/aos.css" />
   <link rel="stylesheet" href="./assets/css/line-awesome.min.css" />
-  <link rel="stylesheet" href="./assets/css/style.css?v=54" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=55" />
 </head>
 
 <body>
@@ -709,42 +709,59 @@
 
       <div class="about-bento">
 
-        <!-- Experience — large card -->
+        <!-- Experience — spans 8 cols, 2 rows (takes green & purple slots beside right column) -->
         <div class="bento-card dark about-card wide experience-card" data-aos="fade-up">
-          <div class="about-card-icon"><i class="las la-briefcase" aria-hidden="true"></i></div>
-          <p class="about-card-label">Experience</p>
-          <p class="about-card-title">AI Engineer</p>
-          <p class="about-card-sub">Tata Consultancy Services · BFSI R&amp;I</p>
-          <p class="about-card-desc">
-            Working in the Banking, Financial Services &amp; Insurance Research &amp; Innovation team.
-            Developing AI solutions and exploring cutting-edge technologies including LLMs,
-            agentic workflows, and production ML systems.
-          </p>
-          <p class="experience-date">April 2025 — Current</p>
+          <div class="experience-header">
+            <div class="about-card-icon"><i class="las la-briefcase" aria-hidden="true"></i></div>
+            <p class="about-card-label">Experience</p>
+          </div>
+
+          <div class="experience-list">
+            <div class="experience-item">
+              <div class="experience-item-head">
+                <div>
+                  <p class="about-card-title">AI Engineer</p>
+                  <p class="about-card-sub">Tata Consultancy Services · BFSI R&amp;I · Full-time</p>
+                </div>
+                <span class="experience-badge">Present</span>
+              </div>
+              <p class="experience-date">Apr 2025 — Present · Mumbai, India</p>
+              <p class="about-card-desc">
+                Developing Agentic AI solutions for the BFSI domain by integrating LLMs, Knowledge Graphs,
+                Human-in-the-Loop (HITL) workflows, LLM guardrails, and evaluation harnesses across payments,
+                trade settlement, and lending operations.
+              </p>
+              <div class="experience-tags">
+                <span>LangChain</span><span>Langfuse</span><span>Knowledge Graphs</span><span>Agentic AI</span>
+              </div>
+            </div>
+
+            <div class="experience-item">
+              <div class="experience-item-head">
+                <div>
+                  <p class="about-card-title">Machine Learning Engineer</p>
+                  <p class="about-card-sub">GDG on Campus KIET · Part-time</p>
+                </div>
+              </div>
+              <p class="experience-date">Jan 2022 — Dec 2024 · 3 yrs</p>
+              <p class="about-card-desc">
+                Built applied machine learning models and mentored student developers through hands-on
+                AI/ML sessions, model training workflows, and collaborative campus engineering projects.
+              </p>
+              <div class="experience-tags">
+                <span>Feature Engineering</span><span>TensorFlow</span><span>Deep Learning</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- Stats card: years -->
+        <!-- Row 1 right: Stats card — years -->
         <div class="bento-card brand about-card third" data-aos="fade-up" data-aos-delay="80">
           <div class="about-stat">2+</div>
           <p class="about-stat-label">Years of AI/ML experience</p>
         </div>
 
-                     <!-- Stats card: projects -->
-        <div class="bento-card green about-card third" data-aos="fade-up" data-aos-delay="120">
-          <div class="about-stat">5+</div>
-          <p class="about-stat-label">Projects shipped</p>
-        </div>
-
-        <!-- Certifications -->
-        <div class="bento-card purple about-card third achievement-card" data-aos="fade-up" data-aos-delay="140">
-          <div class="achievement-stat">26+</div>
-          <p class="about-card-title">Professional credentials</p>
-          <p class="about-card-desc">26+ certifications across AI, machine learning, and software engineering.</p>
-        </div>
-
-
-   
-        <!-- Education -->
+        <!-- Row 2 right: Education -->
         <div class="bento-card about-card third" data-aos="fade-up" data-aos-delay="100">
           <div class="about-card-icon"><i class="las la-graduation-cap" aria-hidden="true"></i></div>
           <p class="about-card-label">Education</p>
@@ -753,8 +770,21 @@
           <p class="about-card-desc">CGPA — 8.04. Focused on machine learning, algorithms, and software engineering fundamentals.</p>
         </div>
 
-        <!-- Interests -->
-        <div class="bento-card about-card third" data-aos="fade-up" data-aos-delay="140">
+        <!-- Row 3 left: Stats card — projects -->
+        <div class="bento-card green about-card third" data-aos="fade-up" data-aos-delay="120">
+          <div class="about-stat">5+</div>
+          <p class="about-stat-label">Projects shipped</p>
+        </div>
+
+        <!-- Row 3 middle: Certifications -->
+        <div class="bento-card purple about-card third achievement-card" data-aos="fade-up" data-aos-delay="140">
+          <div class="achievement-stat">26+</div>
+          <p class="about-card-title">Professional credentials</p>
+          <p class="about-card-desc">26+ certifications across AI, machine learning, and software engineering.</p>
+        </div>
+
+        <!-- Row 3 right: Interests -->
+        <div class="bento-card about-card third" data-aos="fade-up" data-aos-delay="160">
           <div class="about-card-icon"><i class="las la-flask" aria-hidden="true"></i></div>
           <p class="about-card-label">Research Interests</p>
           <p class="about-card-title">What excites me</p>

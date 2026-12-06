@@ -2328,32 +2328,100 @@ section { padding: 80px 0; }
 .about-card.wide  { grid-column: span 8; }
 
 .experience-card {
+    grid-row: span 2;
     min-height: 310px;
-    padding: 38px 36px;
-    justify-content: center;
+    padding: 32px 34px;
+    justify-content: flex-start;
+    gap: 18px;
 }
 
-.experience-card .about-card-icon {
-    width: 52px;
-    height: 52px;
-    font-size: 1.5rem;
+.experience-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.experience-header .about-card-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.35rem;
+    margin-bottom: 0;
 }
 
 .experience-card .about-card-label { font-size: 0.82rem; }
-.experience-card .about-card-title {
-    font-size: clamp(1.55rem, 2.2vw, 2.15rem);
+
+.experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
-.experience-card .about-card-sub { font-size: 1rem; }
+
+.experience-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.experience-item + .experience-item {
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.experience-item-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.experience-card .about-card-title {
+    font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+    margin-bottom: 2px;
+}
+
+.experience-card .about-card-sub { font-size: 0.92rem; }
+
 .experience-card .about-card-desc {
     max-width: 78ch;
-    font-size: 1rem;
-    line-height: 1.7;
+    font-size: 0.9rem;
+    line-height: 1.62;
 }
 
 .experience-date {
     font-size: 0.78rem;
-    color: rgba(255,255,255,0.35);
+    color: rgba(255,255,255,0.45);
+    margin-top: 0;
+}
+
+.experience-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: rgba(26, 154, 94, 0.16);
+    border: 1px solid rgba(26, 154, 94, 0.36);
+    color: #22c77a;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+}
+
+.experience-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
     margin-top: 4px;
+}
+
+.experience-tags span {
+    padding: 3px 9px;
+    border-radius: 99px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.78);
 }
 
 [data-theme="light"] .experience-card {
@@ -2394,6 +2462,22 @@ section { padding: 80px 0; }
 
 [data-theme="light"] .experience-card .experience-date {
     color: var(--text-muted) !important;
+}
+
+[data-theme="light"] .experience-item + .experience-item {
+    border-top-color: rgba(0, 0, 0, 0.10);
+}
+
+[data-theme="light"] .experience-badge {
+    background: rgba(26, 154, 94, 0.12);
+    border-color: rgba(26, 154, 94, 0.28);
+    color: #15803d;
+}
+
+[data-theme="light"] .experience-tags span {
+    background: var(--bg-card-alt);
+    border-color: rgba(0, 0, 0, 0.12);
+    color: var(--text-secondary);
 }
 
 .achievement-card {
@@ -3803,7 +3887,7 @@ footer {
     .about-card.half  { grid-column: span 6; }
     .about-card.third { grid-column: span 6; }
     .about-card.wide  { grid-column: span 12; }
-    .experience-card { min-height: 280px; }
+    .experience-card  { grid-row: auto; min-height: 280px; }
 }
 
 
@@ -3933,6 +4017,7 @@ footer {
     .skill-card.wide, .skill-card.narrow, .skill-card.full { grid-column: span 12; }
 
     .about-card.half, .about-card.third, .about-card.wide { grid-column: span 12; }
+    .experience-card { grid-row: auto; padding: 24px 20px; }
     .about-bento .skill-card.wide,
     .about-bento .skill-card.narrow { grid-column: span 12; }
 
