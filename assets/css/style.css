@@ -3072,6 +3072,15 @@ section { padding: 80px 0; }
     transition: opacity 0.3s ease;
 }
 
+.skill-showcase-card:hover,
+.skill-showcase-card:hover .skill-glare {
+    animation-play-state: paused;
+}
+
+.skill-showcase-card:hover {
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.9), 0 0 36px 8px rgba(255,255,255,0.58), 0 0 72px 16px rgba(255,255,255,0.3), 0 22px 38px rgba(0,0,0,0.24), inset 0 1px 0 rgba(255,255,255,0.24);
+}
+
 .skill-showcase-card::after {
     box-shadow: inset 0 0 30px rgba(255,255,255,0.04);
 }
